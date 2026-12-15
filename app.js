@@ -310,16 +310,60 @@
     paint(h); bindCourses(); setBack();
   }
 
+  function mineCourses() { return (D.mine || []); }
   function renderMine() {
-    var bs = D.banks || [];
+    var cs = mineCourses();
     var h = '<div class="view"><header class="hero"><h1 class="h1">' + t('mine') + '</h1>' +
       '<div class="date">' + t('mineSub') + '</div></header>';
-    bs.forEach(function (b, i) {
-      h += '<div class="bank" data-bank="' + i + '" style="animation-delay:' + (i * 55) + 'ms">' +
-        '<div class="bico"></div><div><div class="bt">' + esc(b.t) + '</div><div class="bd">' + esc(b.d) + '</div></div></div>';
+    if (!cs.length) {
+      (D.banks || []).forEach(function (b, i) {
+        h += '<div class="bank" data-bank="' + i + '" style="animation-delay:' + (i * 55) + 'ms">' +
+          '<div class="bico"></div><div><div class="bt">' + esc(b.t) + '</div><div class="bd">' + esc(b.d) + '</div></div></div>';
+      });
+      h += '<div class="empty" style="padding-top:26px">' + t('myFilesNote') + '</div></div>';
+      paint(h); bindBanks(); setBack(); return;
+    }
+    h += '<div class="courses stagger">';
+    cs.forEach(function (c, i) {
+      var a = (D.courses || []).filter(function (x) { return x.code === c.code; })[0] || {};
+      var g = 'linear-gradient(140deg,' + (a.color1 || '#1E3A8A') + ',' + (a.color2 || '#0E7490') + ')';
+      h += '<div class="course" data-mine="' + i + '" style="background:' + g + ';animation-delay:' + (i * 45) + 'ms">' +
+        '<div class="code">' + esc(c.code) + '</div>' +
+        '<div class="name">' + esc(c.name) + '</div>' +
+        '<div class="meta">' + qzNum(c.items.length) + ' ' + (lang === 'ar' ? 'ملف' : 'files') + '</div>' +
+        '</div>';
     });
-    h += '<div class="empty" style="padding-top:26px">' + t('myFilesNote') + '</div></div>';
-    paint(h); bindBanks(); setBack();
+    h += '</div></div>';
+    paint(h);
+    views.querySelectorAll('[data-mine]').forEach(function (el) {
+      el.onclick = function () { push(renderMine); openMine(+el.dataset.mine); };
+    });
+    setBack();
+  }
+  function openMine(i) {
+    var c = mineCourses()[i]; if (!c) { renderMine(); return; }
+    var a = (D.courses || []).filter(function (x) { return x.code === c.code; })[0] || {};
+    var h = '<div class="view"><header class="detail-head" style="--c1:' + (a.color1 || '#1E3A8A') + ';--c2:' + (a.color2 || '#0E7490') + '">' +
+      '<div class="back" id="mbk">\u203a</div><h1>' + esc(c.name) + '</h1>' +
+      '<p>' + esc(c.code) + ' \u00b7 ' + qzNum(c.items.length) + ' ' + (lang === 'ar' ? 'ملف' : 'files') + '</p></header>';
+    h += '<div class="qlist">';
+    c.items.forEach(function (it, k) {
+      var isPack = it.kind === 'pack';
+      h += '<div class="row" data-mi="' + k + '">' +
+        '<div class="ico">PDF</div>' +
+        '<div class="txt"><div class="t" dir="auto">' + esc(it.t) + '</div>' +
+        '<div class="s">' + (isPack ? (lang === 'ar' ? 'حزمة عملي' : 'Practical pack') + ' \u00b7 ' : '') +
+        '<span dir="ltr">' + bytes(it.s) + '</span></div></div>' +
+        '<div class="chev">\u2039</div></div>';
+    });
+    h += '</div></div>';
+    paint(h);
+    var bk = document.getElementById('mbk');
+    if (bk) bk.onclick = function () { appBack(); };
+    views.querySelectorAll('[data-mi]').forEach(function (el) {
+      el.onclick = function () { openEntry(c.items[+el.dataset.mi]); };
+    });
+    setBack();
   }
 
   var POMO_F = Math.max(5, Math.min(90, Math.round(+(LS.getItem('pomoF') || 25)) || 25));
