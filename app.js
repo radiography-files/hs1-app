@@ -1484,7 +1484,7 @@
         return;
       }
       ['lecture', 'practical'].forEach(function (g) {
-        var sub = fs.filter(function (l) { return (l.grp || 'lecture') === g; });
+        var sub = fs.filter(function (l) { return g === 'lecture' ? (l.grp || 'lecture') === 'lecture' : (l.grp || 'lecture') !== 'lecture'; });
         if (!sub.length) return;
         var gl = g === 'lecture' ? (lang === 'ar' ? 'محاضرات' : 'Lectures') : (lang === 'ar' ? 'سكاشن' : 'Practical');
         h += '<div class="wkg ' + g + '"><i></i>' + gl + '</div>';
