@@ -303,7 +303,7 @@
       h += '<div class="row" data-course="' + i + '" style="animation-delay:' + (i * 40) + 'ms">' +
         '<div class="ico" style="background:' + (c.color2 || '#1E3A8A') + '33;color:' + (c.color1 || '#8FB6FF') + '">' + esc(c.code.slice(0, 3)) + '</div>' +
         '<div class="txt"><div class="t">' + esc(c.name || nm(c)) + '</div>' +
-        '<div class="s">' + esc(c.code) + ' · ' + (c.files || []).length + ' ' + t('file') + '</div></div>' +
+        '<div class="s">' + esc(c.code) + ' · ' + (c.lect || []).length + ' ' + t('file') + '</div></div>' +
         '<div class="chev">‹</div></div>';
     });
     h += '</div></div>';
@@ -1555,9 +1555,9 @@
     if (!f || !f.u) return false;
     var k = 'u:' + f.u;
     idbGet(k).then(function (buf) {
-      openPdf(f.u, f.n, k, 0, buf || null);
+      openPdf(f.u, f.n || f.t, k, 0, buf || null);
       if (!buf) cachePdf(f.u);
-    })['catch'](function () { openPdf(f.u, f.n, k, 0, null); cachePdf(f.u); });
+    })['catch'](function () { openPdf(f.u, f.n || f.t, k, 0, null); cachePdf(f.u); });
     return true;
   }
 
