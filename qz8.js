@@ -1,0 +1,1 @@
+(window.QZDATA=window.QZDATA||[]);

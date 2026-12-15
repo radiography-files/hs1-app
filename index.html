@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Health Science 1</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+
+<div id="splash">
+  <div class="splash-logo"><span></span><span></span><span></span></div>
+  <div class="splash-title">Health Science 1</div>
+  <div class="splash-sub">My Platform</div>
+</div>
+
+<header id="topbar">
+  <button id="btnSearch" class="tbtn" aria-label="search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E9EFFA" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+  <button id="btnLang" class="tbtn lang">EN</button>
+</header>
+
+<main id="app"><div id="views"></div></main>
+
+<nav id="tabbar">
+  <div class="pill" id="pill"></div>
+  <button class="tab active" data-view="home"><i>⌂</i><b data-i18n="home">الرئيسية</b></button>
+  <button class="tab" data-view="platform"><i>▤</i><b data-i18n="platform">المنصة</b></button>
+  <button class="tab" data-view="mine"><i>✦</i><b data-i18n="mine">ملفاتي</b></button>
+  <button class="tab" data-view="chat"><i>✆</i><b data-i18n="chat">شات</b></button>
+  <button class="tab" data-view="bank"><i>✎</i><b data-i18n="bankTab">بنك الأسئلة</b></button>
+  <button class="tab" data-view="quizzes"><i>✓</i><b data-i18n="quizzes">كويزات</b></button>
+</nav>
+
+<div id="viewer" class="hidden">
+  <header class="viewer-bar">
+    <button id="vBack">‹</button>
+    <div class="vtitle" id="vTitle"></div>
+    <div class="vpage" dir="ltr"><span id="vPage">1</span> / <span id="vPages">1</span></div>
+  </header>
+  <div class="viewer-body" id="vBody"><canvas id="vCanvas"></canvas></div>
+  <footer class="viewer-nav">
+    <button id="vPrev" data-i18n="prev">السابق</button>
+    <button id="vZoomOut">−</button>
+    <button id="vZoomIn">+</button>
+    <button id="vNext" data-i18n="next">التالي</button>
+  </footer>
+  <button id="vFull" class="vfull" aria-label="full">⛶</button>
+  <div class="viewer-loading" id="vLoading"><div class="spinner"></div></div>
+</div>
+
+<script src="data.js"></script>
+<script src="qz-ofrcs105.js"></script>
+<script src="qz-ofree104.js"></script>
+<script src="qz-math101.js"></script>
+<script src="qz-ofrpy102.js"></script>
+<script src="qz-eng101.js"></script>
+<script src="qz-qual101.js"></script>
+<script src="pdf.min.js"></script>
+<script src="ocr/tesseract.min.js"></script>
+<script src="app.js"></script>
+<script src="qbank.js"></script>
+<script src="quizzes.js"></script>
+</body>
+</html>
